@@ -9,6 +9,7 @@ Ideas, prompts, skills and guides for AI agents. Bootstrap agents to work my way
 - amp/skills/
   - [running-local-reviewers](amp/skills/running-local-reviewers/SKILL.md): run and resume Amp reviewer threads in the current checkout using Python 3 and the Amp CLI
 - skills/
+  - quick-review: walk through a piece of work and say whether to go ahead, looking for what a follow-up change couldn't put right
   - critique: critically walk through the intent, effectiveness, execution, and tradeoffs of any piece of work, software first
   - thermo-nuclear-review: audit correctness, security, breakage, developer experience, and feature-gate leaks
   - thermo-nuclear-code-quality-review: audit structure, simplification, canonical ownership, reuse, and maintainability
@@ -42,7 +43,7 @@ ln -s "$(pwd)/skills/critique" "$HOME/.agents/skills/"
 
 Repeat for the skills you want. Include any sibling skills they depend on; `thermos` needs both `thermo-nuclear-review` and `thermo-nuclear-code-quality-review`, and `maintain-pr-context` uses `setup-pr-context` for setup and repair.
 
-For persistent personal Amp skills, copy the selected skill directories unchanged to the top level of the User Skills repository listed by `amp skills repositories`, then commit and push there. This is how `critique`, `rethink` and the thermos pack are installed; it is a separate copy, not an automatic sync from this repository. New threads pick up pushed revisions; use Amp's skill reload in an existing thread.
+For persistent personal Amp skills, copy the selected skill directories unchanged to the top level of the User Skills repository listed by `amp skills repositories`, then commit and push there. This is how `quick-review`, `critique`, `rethink` and the thermos pack are installed; it is a separate copy, not an automatic sync from this repository. New threads pick up pushed revisions; use Amp's skill reload in an existing thread.
 
 ## Thermos reviews
 
