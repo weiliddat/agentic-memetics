@@ -6,6 +6,8 @@ Ideas, prompts, skills and guides for AI agents. Bootstrap agents to work my way
   - [AGENTS.md](prompts/AGENTS.md): verbatim copy of my Amp Global AGENTS.md, versioned for comparison and refinement
   - [PUCK.md](prompts/PUCK.md): personal instructions for Amp's Puck meta agent, loaded in every Puck conversation
   - [independent-review.md](prompts/independent-review.md): saved Amp prompt that gets a piece of work reviewed by two independent reviewers and reports the findings
+- amp/skills/
+  - [running-local-reviewers](amp/skills/running-local-reviewers/SKILL.md): run and resume Amp reviewer threads in the current checkout using Python 3 and the Amp CLI
 - skills/
   - critique: critically walk through the intent, effectiveness, execution, and tradeoffs of any piece of work, software first
   - thermo-nuclear-review: audit correctness, security, breakage, developer experience, and feature-gate leaks
@@ -21,7 +23,9 @@ Ideas, prompts, skills and guides for AI agents. Bootstrap agents to work my way
 
 [prompts/AGENTS.md](prompts/AGENTS.md) mirrors my Amp Global AGENTS.md setting verbatim. [prompts/PUCK.md](prompts/PUCK.md) contains my personal instructions for Amp's Puck meta agent. The root [AGENTS.md](AGENTS.md) contains instructions for working in this repository.
 
-[prompts/independent-review.md](prompts/independent-review.md) mirrors my saved Amp prompt of the same name verbatim. A saved prompt is a message I send by name, while an agent loads a skill when a task matches the skill's description. This one uses [thermo-nuclear-review](skills/thermo-nuclear-review/SKILL.md) from this repository, and the `design-review` and `running-local-reviewers` skills from my Amp User Skills repository.
+[prompts/independent-review.md](prompts/independent-review.md) mirrors my saved Amp prompt of the same name verbatim. A saved prompt is a message I send by name, while an agent loads a skill when a task matches the skill's description. This one uses [thermo-nuclear-review](skills/thermo-nuclear-review/SKILL.md), [running-local-reviewers](amp/skills/running-local-reviewers/SKILL.md) and `design-review` from my Amp User Skills repository.
+
+Local reviewers share the checkout, so they can inspect uncommitted work. Their threads appear in the sidebar while running and archive when finished. The report links to each conversation. Follow-ups temporarily restore archived threads. If you restore a thread yourself or ask to keep it visible, it stays in the sidebar.
 
 Review pending prompt edits with `git diff -- prompts/` and past revisions with `git log -p -- prompts/<file>`. Copy a reviewed revision into the instruction file used by your agent environment (for Puck, its personal instructions setting; for a saved prompt, the prompt itself) when ready to adopt it.
 
