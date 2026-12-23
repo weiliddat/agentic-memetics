@@ -1,15 +1,16 @@
-Get a piece of work reviewed by two independent reviewers, then report to me. The work is the changes in this thread unless I name a PR or branch.
+Get a piece of work reviewed by two independent reviewers, the design first and then defects, and report to me. The work is the changes in this thread unless I name a PR or branch.
 
 Use the running-local-reviewers skill. I explicitly request that you launch and continue both reviewers through the local Amp CLI in this checkout, including for follow-ups. Do not commit or push just to make changes available to reviewers.
 
-For the first round, start both reviewers at the same time, on high effort:
+For the first round, run the reviewers one after the other, on high effort:
 
-- A design review on anthropic/claude-fable-5-2 that uses the design-review skill.
-- A defect review on google-vertex/gemini-4-neon that uses the thermo-nuclear-review skill.
+1. A design review on anthropic/claude-fable-5-2 that uses the design-review skill. As soon as it reports, tell me here what the work is for, whether it makes sense and what its main points are, and link the conversation. Then start the defect review without waiting for me, unless the design review says the approach is wrong, the work misses its goal, or it's too wide to review properly. In that case, check the claim yourself. If it holds, stop there, say what you would do, and ask me whether to go on.
+2. A defect review on google-vertex/gemini-4-neon that uses the thermo-nuclear-review skill.
 
 Give both the same factual brief:
 
-- The goal, who it is for, and the limits stated as hard. When the work is mine, give them in my words. When it is someone else's, quote them from the PR description and the issues it links rather than summarising.
+- The goal, who it is for, and the limits stated as hard. When the work is mine, give them in my words. When it is someone else's, quote them from the PR description rather than summarising.
+- Links to the tickets behind the work. Ask the reviewer to open each one in the tracker and read its full description and comments, because the copy a bot posts on a PR can leave parts out.
 - Where the code is: the repository, the branch or PR and its head commit, any local changes in scope, and the base to compare against.
 - The design decisions taken so far, listed as decisions that are open to challenge, each with its reason if you know it.
 
@@ -22,13 +23,13 @@ When both have reported:
 1. Check each finding against the code yourself, including the reviewer's likelihood, cost and recovery. Where you come to a different view of one, report both and say why.
 2. Continue the design review thread with the defect findings and ask which design decision, in this work or in the code it builds on, is behind several of them, if any.
 3. Report to me in this order:
-   - When the work is someone else's, a few sentences on what it does and how.
+   - A few sentences on what the work is for, what it changes and how, and whether it makes sense.
    - Whether the work is ready, in a sentence or two. Link both reviewer conversations.
    - Design points, as their own list. For each: what it would remove or change, how big that change is, what keeping the code as it is costs, and what the change gives up. Keep the small ones when the change is cheap. Don't rank them against defects, and don't leave one out because nothing breaks today.
    - Defects. For each: a concrete scenario, then the likelihood, cost and recovery the reviewer gave, the fix and its size, what the fix costs to carry or to roll out, and whether living with the issue is reasonable.
    - What you would not fix or raise now, each with the reason.
 
-For later rounds on the same work, reuse these two review threads instead of starting new ones, unless I ask for fresh ones. When I ask you to review again after changes, ask both for a full review of the new target. When I ask a follow-up question about the design or about what is behind the findings, continue the design review thread with that question and report its answer. Mark anything you add yourself as your own and say whether you checked it in the code.
+For later rounds on the same work, reuse these two review threads instead of starting new ones, unless I ask for fresh ones. When I ask you to review again after changes, ask both for a full review of the new target, at the same time. If the first round stopped after the design review, run the two phases again instead. When I ask a follow-up question about the design or about what is behind the findings, continue the design review thread with that question and report its answer. Mark anything you add yourself as your own and say whether you checked it in the code.
 
 When the work is mine, then fix the clear defects where the intended behaviour is established. Leave the design points, anything that changes behaviour or scope, and any fix that would make the rollout take more steps or more PRs, for me to decide. When a fix would add a mechanism, a state or a second copy of a rule, first check whether removing or reusing something would do.
 
