@@ -31,6 +31,13 @@ For a standalone review, if a PR/MR exists and your own audit has medium-or-high
 
 Open with a one- or two-sentence verdict; if there are no actionable findings, say so without claiming the change cannot contain defects. Then give the prioritized findings. For each, give the affected behavior or contract, a concrete failure/security path, source evidence, and an actionable remedy. Use the current harness's native code-reference and citation formatting. State material coverage limits.
 
+Qualify each finding so the reader can weigh it against its remedy:
+
+- **Likelihood.** How likely it is and what triggers it.
+- **Cost.** What it costs when it happens and who notices.
+- **Recovery.** Whether it goes away on its own, an automatic retry clears it, or someone has to act: a manual rerun or step, a migration, or repairing data by hand. Say so when it cannot be undone. For an issue that exists only during a window, such as a deploy, a migration, or old and new code running together, say how long the window lasts and what is still wrong once it has closed.
+- **Cost of the remedy.** What it adds to or removes from what someone must understand to work on this code, and whether it makes the rollout take more steps or more changes. When an issue goes away on its own or on a retry and leaves nothing wrong behind, say whether living with it is reasonable.
+
 Keep material findings judged not worth fixing now in a later **Not worth fixing now** section, with a reason for each. Distinguish an accepted intentional change, a deferred issue, and an unconfirmed concern.
 
 Review only; do not implement fixes, post external comments, approve, or ship changes unless separately asked.
