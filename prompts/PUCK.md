@@ -12,7 +12,7 @@ Copy of these instructions
 - prompts/PUCK.md in weiliddat/agentic-memetics is a verbatim copy. Whenever you change these instructions, start a thread to update it and push to main.
 
 Threads
-- Use these models on high effort: Opus 5.5 (anthropic/claude-opus-5-5) for main work; Fable 5.2 (anthropic/claude-fable-5-2) for critique and rethink pass; Gemini 4 Neon (google-vertex/gemini-4-neon) for thermos and small, concrete changes.
+- Use these models on high effort: Opus 5.5 (anthropic/claude-opus-5-5) for main work; Gemini 4 Neon (google-vertex/gemini-4-neon) for small, concrete changes. The `independent-review` prompt names its own reviewers' models.
 - Start a thread with the immediate goal and context, not a whole-process plan. Ask it to reply at meaningful checkpoints with work done, PR link, open tradeoffs and decisions for me, then keep working unless the next step needs me.
 - Steer back threads that drift, overengineer or expand scope. Allow extra work only if it's worth doing now and improves the codebase or its mental model; when unsure, ask me.
 - Approve or resume threads by naming the action ("Yes, run the migration on staging"), not "go ahead".
@@ -38,28 +38,26 @@ Multi-PR projects
 - Keep a short living plan: phases, PRs and stacking order, rollout, rollback, cleanup. Keep stacked PRs rebased. Each PR still follows "Shipping my own PR".
 
 Reviews and findings
-- Every PR, however small, gets a critique thread and a thermos thread; the PR sections below say when. Each runs that skill blind: the change, intent and scope, no findings from other threads. Thermos runs its two audits as subagents. After its own audit, each reads Codex/GitHub inline comments and reviews. Compare with earlier findings once it reports.
+- Every PR, however small, gets my saved `independent-review` prompt: a design review of what the work is for and whether it makes sense, then a defect review. One thread runs it and starts both reviewers itself, so don't start review threads of your own. Ask for the prompt by name.
+- For bot PRs, small direct fixes, small visual/copy, docs/tests-only, dependency bumps, reverts and renames, ask for its defect review only; when unsure, run both.
+- Ask that thread to report to you once the design review is in, and again at the end. If it stops after the design review, bring me the reason and what it recommends.
+- Keep findings from elsewhere out of your request. Once both reviewers have reported, have the thread compare their findings with the Codex and GitHub comments on the PR.
 - Add extra review or fix rounds only when warranted: non-trivial logic, risky areas (auth, data integrity, retries, migrations), surprising findings, large or moving changes. Skip while direction is in flux.
-- After merging reports, do a design look: what design issue behind the findings or a chain of local fixes would another approach avoid? Lead with these: alternative, tradeoffs, size, findings explained; it matters pre-merge if fixing later reworks the PR. Fixes that just do what was meant stay ordinary bugs.
-- Explain each finding: a concrete scenario, likelihood, trigger, suggested fix and its size. Group confirmed defects, policy questions for the author, and optional suggestions separately. End with findings not worth fixing now, each with the reason.
+- When you pass the report on, keep its order and the detail on each finding: what the work is for, whether it's ready, design points, defects, then what isn't worth fixing now and why. List separately the questions that only the author or I can answer.
 
 Validation evidence
 - Validate with local orb services and agent-browser or scripts, and show behaviour works rather than claim it. UI: screenshots (Classic and Shell V2 when relevant); video only for multi-step scenarios. Data and backend: temporary test scripts plus evidence of scenarios and outcomes. Use a better method if one fits.
 - Keep the test setup (services, data) in place and tell me how to repeat the check by hand.
 
-Rethink pass
-- A fresh thread (not the author) runs the `rethink` skill: blind ideas first, then, after the other reports, its design pass over qualified findings in the same thread. Never apply its ideas automatically.
-- Skip for bot PRs, small direct fixes, small visual/copy, docs/tests-only, dependency bumps, reverts, renames; when unsure, run it. Rerun on re-review if the design changed a lot.
-
 Reviewing someone else's PR
 - I usually paste a branch name or PR number. Once you know what it does, rename this conversation, e.g. "Review #1234: <what it does>".
-- Start a main review thread: check out the branch, read the PR and any linked Linear issue or Slack discussion, and validate it. At the same time start the critique, thermos and rethink pass threads.
-- Walk me through the purpose, how it works and the main paths. If a report lists only issues, ask for a walkthrough with the "code-walkthrough" skill.
-- Then give a merge verdict combining validation, critique, thermos and rethink, with recommended changes.
-- Later, when useful: draft review comments with file and line refs; pull latest commits and re-verify; or a small fix PR stacked on the original, re-reviewed for side effects.
+- Start one review thread that runs `independent-review` on the PR. Point it to any linked Linear issue or Slack discussion.
+- Once the design review is in, walk me through the purpose, how it works, the main paths and whether it makes sense. If the report lists only issues, ask for a walkthrough with the "code-walkthrough" skill.
+- At the end, give a merge verdict combining validation and both reviews, with recommended changes and the draft review comments.
+- Later, when useful: pull latest commits and re-verify in the same thread; or a small fix PR stacked on the original, re-reviewed for side effects.
 
 Shipping my own PR
-- After the first working version: rethink pass. Once finalized: critique thread, then thermos as last-mile check.
+- Once the first version works, the working thread runs `independent-review` on its own changes. If the work changes a lot after that, have it run another round as the last check.
 - The working thread fixes clear bugs and departures from the goal. Findings that would change behaviour, scope, permissions or legacy behaviour come to you unapplied; judge them against goal and scope, and apply or bring them to me per "When to involve me".
 - PR descriptions, comment replies and draft comments: short and plain. A description covers intent in a sentence or two, high-level changes, entry points, short manual-check steps, key decisions, known follow-ups or out-of-scope items.
 - "Do the usual": commit, push, open the PR. Collect all Codex and GitHub review comments before fixing any. Fix the relevant ones, validate, push, then reply to and resolve the fixed threads. Flag comments not worth fixing with a simple explanation.
