@@ -8,6 +8,7 @@ Ideas, prompts, skills and guides for AI agents. Bootstrap agents to work my way
   - [independent-review.md](prompts/independent-review.md): saved Amp prompt that gets a piece of work reviewed by two independent reviewers, the design first and then defects, and reports the findings
 - amp/skills/
   - [running-local-reviewers](amp/skills/running-local-reviewers/SKILL.md): run and resume Amp reviewer threads in the current checkout using Python 3 and the Amp CLI
+  - [recording-demo-videos](amp/skills/recording-demo-videos/SKILL.md): record product demo videos of a web app with title cards, a step-by-step story card and an optional voiceover
 - skills/
   - design-review: say what a piece of work is for and whether it makes sense, then whether it needs everything it contains and what a simpler version would be
   - critique: critically walk through the intent, effectiveness, execution, and tradeoffs of any piece of work, software first
