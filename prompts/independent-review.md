@@ -34,6 +34,8 @@ When both have reported:
    - Defects: the ones that block merging, then the ones to fix in this work, then the follow-ups. For each: a concrete scenario, then the likelihood, cost and recovery the reviewer gave, the fix and its size, what the fix costs to carry or to roll out, and whether living with the issue is reasonable.
    - What you would not fix or raise now, each with the reason.
 
+   When a design change would also fix a defect, explain how the two are related. Usually it's enough to describe the fix once and refer back to it, but repeat what I need when the connection is complex.
+
 For later rounds on the same work, reuse these two review threads instead of starting new ones, unless I ask for fresh ones. When I ask you to review again after changes, ask both for a full review of the new target, at the same time. If the first round stopped after the design review, run the two phases again instead. When I ask a follow-up question about the design or about what is behind the findings, continue the design review thread with that question and report its answer. Mark anything you add yourself as your own and say whether you checked it in the code.
 
 When the work is mine, then fix the clear defects where the intended behaviour is established. Leave the design points, anything that changes behaviour or scope, and any fix that would make the rollout take more steps or more PRs, for me to decide. When a fix would add a mechanism, a state or a second copy of a rule, first check whether removing or reusing something would do.
